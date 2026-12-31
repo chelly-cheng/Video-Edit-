@@ -1,0 +1,97 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:A;src:url(fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:B;font-weight:600;src:url(fonts/barlow-condensed-latin-600-normal.woff2)}
+@font-face{font-family:B;font-weight:800;src:url(fonts/barlow-condensed-latin-800-normal.woff2)}
+@font-face{font-family:B;font-weight:800;font-style:italic;src:url(fonts/barlow-condensed-latin-800-italic.woff2)}
+*{box-sizing:border-box;margin:0}html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;color:#fff;font-family:B;font-weight:800}
+.f{position:absolute;inset:0;overflow:hidden}.a{position:absolute}.c{text-align:center}.A{font-family:A;font-weight:400}.w{white-space:nowrap}
+</style><body><div id=r class=f></div><script>
+const G={
+ g1:{n:1,first:'MOISÉS',last:'CAICEDO',club:'CHELSEA',b:'t8',opp:'IPSWICH TOWN',id:486672,c1:'#1a4fe0',c2:'#04113f',ac:'#f0c14b',min:"50'",h:['IPS','t40'],w:['CHE','t8'],s0:[0,1],s1:[0,2],sc:1},
+ g2:{n:2,first:'MORGAN',last:'ROGERS',club:'CHELSEA',b:'t8',opp:'IPSWICH TOWN',id:244850,c1:'#1a4fe0',c2:'#04113f',ac:'#f0c14b',min:"78'",h:['IPS','t40'],w:['CHE','t8'],s0:[0,2],s1:[0,3],sc:1},
+ g3:{n:3,first:'JACK',last:'RUDONI',club:'COVENTRY CITY',b:'t9',opp:'BRENTFORD',id:480457,c1:'#4aa8ec',c2:'#07304f',ac:'#ffffff',min:"27'",h:['COV','t9'],w:['BRE','t94'],s0:[0,1],s1:[1,1],sc:0},
+ g4:{n:4,first:'LIAM',last:'DELAP',club:'NOTTINGHAM FOREST',b:'t17',opp:'NEWCASTLE UNITED',id:463034,c1:'#e01523',c2:'#3d0409',ac:'#ffffff',min:"49'",h:['NEW','t4'],w:['NFO','t17'],s0:[2,0],s1:[2,1],sc:1}};
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=x=>1-Math.pow(1-cl(x),4),ei=x=>Math.pow(cl(x),3),bk=x=>{x=cl(x)-1;return 1+2.4*x*x*x+1.4*x*x},mix=(a,b,t)=>a+(b-a)*t;
+const img=(id,st,cls='')=>`<img class="a ${cls}" src="img/${id}" style="${st}">`;
+const ph=g=>`p${g.id}_25_500x500.png`;
+const ex=(n,c)=>Array.from({length:n},(_,i)=>`${i+1}px ${i+1}px 0 ${c}`).join(',')+`,${n+6}px ${n+14}px 30px #000a`;
+const crest=(g,x,y,s,st='')=>`<div class=a style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;${st}">`+(g=='t17'?`<div class=a style="inset:0;border-radius:50%;background:#fff"></div><img src="img/t17.svg" class=a style="left:14%;top:9%;width:72%;height:82%;object-fit:contain">`:`<img src="img/${g}.svg" style="width:100%;height:100%;object-fit:contain">`)+`</div>`;
+function streaks(t,c,n=9,o=.5){let h='';for(let i=0;i<n;i++){const s=((i*137)%100)/100,sp=900+((i*71)%7)*330,x=((s*2600+t*sp)%3000)-900,y=((i*263)%1900),w=260+((i*97)%5)*120;h+=`<div class=a style="left:${x}px;top:${y}px;width:${w}px;height:${3+i%4*3}px;transform:rotate(-24deg);background:linear-gradient(90deg,transparent,${c});opacity:${o*(.4+s*.6)}"></div>`}return h}
+function sparks(t,c,n=26){let h='';for(let i=0;i<n;i++){const x=(i*389)%1080+Math.sin(t*2+i)*24,y=1920-((t*(120+i%5*70)+i*211)%2000),s=3+i%4*2;h+=`<div class=a style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;border-radius:50%;background:${c};opacity:${.25+.5*((i*7)%10)/10};box-shadow:0 0 ${s*3}px ${c}"></div>`}return h}
+// diagonal colour stinger: p -1..1, fully covers at 0
+function wipe(p,c1,ac){if(p<=-1||p>=1)return'';const x=p*1.35;let h='';[[c1,0],[ac,-.13*Math.sign(p||1)],['#070b18',-.2*Math.sign(p||1)]].forEach(([c,d],i)=>{});
+ const X=mix(-2300,2300,(p+1)/2)-560;return `<div class=a style="left:${X-90}px;top:-100px;width:2300px;height:2120px;transform:skewX(-16deg);background:${ac}"></div><div class=a style="left:${X-40}px;top:-100px;width:2200px;height:2120px;transform:skewX(-16deg);background:linear-gradient(90deg,#070b18,${c1} 45%,#070b18)"></div>`}
+const flash=(o,c='#fff')=>o>0?`<div class=f style="background:${c};opacity:${o}"></div>`:'';
+function logo(x,y,s,o=1){return `<div class="a w" style="left:${x}px;top:${y}px;transform:scale(${s});transform-origin:0 0;opacity:${o}"><div style="display:inline-block;background:#ffdf1b;color:#0a0d18;font:400 34px A;padding:5px 16px 7px;transform:skewX(-10deg)">GOALS</div><div style="display:inline-block;background:#0a0d18ee;font:400 34px A;padding:5px 16px 7px;transform:skewX(-10deg)">OF THE DAY</div></div>`}
+function intro(g,k){const t=k/30,v=g.n;let h=`<div class=f style="background:radial-gradient(circle at 50% 38%,${g.c1},${g.c2} 72%,#02040c)"></div>`;
+ h+=`<div class=f style="opacity:.13;background:repeating-linear-gradient(115deg,#fff 0 3px,transparent 3px 46px);transform:translateX(${t*40}px)"></div>`;
+ for(let i=0;i<5;i++)h+=`<div class="a A w" style="left:${(i%2?-1:1)*t*170-300-(i%2?0:200)}px;top:${i*262-20}px;font-size:250px;line-height:1.05;color:transparent;-webkit-text-stroke:3px #ffffff${i==1||i==2?'26':'1c'}">${(g.last+' ').repeat(4)}</div>`;
+ h+=`<div class=a style="left:-200px;top:330px;width:1500px;height:560px;transform:rotate(-14deg) scaleX(${eo(k/9)});background:linear-gradient(90deg,transparent,${g.ac}55,transparent)"></div>`;
+ h+=crest(g.b,140,mix(420,250,eo(k/20)),800,`opacity:.16;transform:rotate(${mix(-14,0,eo(k/20))}deg) scale(${1+t*.05})`);
+ h+=streaks(t,g.ac,11,.7);
+ // player: a different entrance each time
+ const p=bk((k-2)/11),q=cl((k-2)/7),z=1+t*.045;let tr,bl=0,bx=0;
+ if(v==1){tr=`translateY(${mix(1150,0,p)}px) scale(${mix(.8,1,p)*z})`;bl=(1-q)*30}
+ if(v==2){tr=`translateX(${mix(-1200,0,p)}px) skewX(${(1-p)*-12}deg) scale(${z})`;bx=(1-q)*46}
+ if(v==3){tr=`perspective(1600px) rotateY(${mix(-100,0,p)}deg) translateX(${mix(500,0,p)}px) scale(${z})`;bx=(1-q)*20}
+ if(v==4){tr=`scale(${mix(3.4,1,eo((k-1)/9))*z})`;bx=bl=(1-q)*18}
+ h+=`<svg width=0 height=0 class=a><filter id=mb x=-30% y=-30% width=160% height=160%><feGaussianBlur stdDeviation="${bx} ${bl}"/></filter></svg>`;
+ h+=`<div class=a style="left:-20px;top:210px;width:1120px;height:1120px;transform-origin:50% 80%;transform:${tr};opacity:${cl((k-1)/3)}"><img src="img/${ph(g)}" class=a style="width:100%;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 38px ${v==3?'#bfe6ff':g.ac})${bx+bl>.5?' url(#mb)':''} contrast(1.06) saturate(1.06)"></div>`;
+ h+=`<div class=a style="left:0;top:1130px;width:1080px;height:790px;background:linear-gradient(transparent,${g.c2} 24%,#02040c)"></div>`;
+ // name plate
+ const n1=eo((k-7)/8),n2=bk((k-9)/9),n3=eo((k-14)/9);
+ h+=`<div class="a w" style="left:${mix(-700,70,n1)}px;top:1170px;font-size:104px;letter-spacing:12px;font-style:italic;text-shadow:0 4px 18px #000a">${g.first}</div>`;
+ const fs=g.last.length>6?286:g.last.length>5?316:322;
+ h+=`<div class=a style="left:62px;top:1262px;width:980px;height:360px;perspective:900px"><div class="A w" style="font-size:${fs}px;line-height:1.16;transform-origin:0 50%;transform:rotateX(${mix(80,0,n2)}deg) scale(${mix(1.5,1,n2)});opacity:${cl((k-9)/3)};background:none;color:#fff;text-shadow:${ex(12,g.n==3?'#1f78b8':g.n==4?'#8c0912':'#0b2a94')}">${g.last}</div></div>`;
+ const sh=mix(-300,1300,cl((k-22)/14));h+=`<div class=a style="left:${sh}px;top:1270px;width:90px;height:350px;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#ffffff66,transparent);mix-blend-mode:overlay"></div>`;
+ h+=`<div class=a style="left:70px;top:1634px;height:118px;width:${n3*940}px;overflow:hidden;background:linear-gradient(90deg,#fff 0 72%,#fff0);transform:skewX(-8deg)"><div class="a w" style="left:186px;top:24px;font-size:66px;line-height:70px;color:${g.c2};transform:skewX(8deg);letter-spacing:2px">${g.club}</div></div>`;
+ h+=crest(g.b,74,1612,152,`transform:scale(${bk((k-13)/9)}) rotate(${mix(-90,0,n3)}deg);filter:drop-shadow(0 5px 12px #0009)`);
+ h+=`<div class="a w" style="left:78px;top:1772px;font-size:46px;font-weight:600;letter-spacing:3px;opacity:${n3}">v ${g.opp} &nbsp;<span style="color:${g.n<3?g.ac:'#fff'};font-weight:800">${g.min}</span></div>`;
+ h+=`<div class="a w" style="right:${mix(-400,54,n1)}px;top:96px;background:#fff;color:${g.c2};font:400 56px A;padding:6px 26px 10px;transform:skewX(-8deg)">GOAL ${g.n}<span style="opacity:.45"> / 4</span></div>`+logo(54,104,1.05,n1);
+ h+=sparks(t,g.n<3?g.ac:'#fff')+flash(cl(1-(k-9)/5)*(k>=9?.55:0));
+ return h}
+function lower(bg,ac){return `<div class=a style="left:0;top:1470px;width:1080px;height:450px;overflow:hidden;background:${bg}"><div class=f style="opacity:.1;background:repeating-linear-gradient(115deg,#fff 0 3px,transparent 3px 40px)"></div></div><div class=a style="left:0;top:1462px;width:1080px;height:9px;background:${ac}"></div><div class=a style="left:0;top:596px;width:1080px;height:8px;background:${ac}"></div>`}
+function goal(g,k,L,N,sec){const t=k/30,gt=TL.GOAL[sec],st=TL.STAMP[sec],done=t>=gt,a=eo((k-3)/12);
+ let h=`<div class=a style="left:0;top:0;width:1080px;height:190px;background:linear-gradient(#000b,transparent)"></div>`+logo(40,66,1.0);
+ h+=lower(`linear-gradient(120deg,${g.c1},${g.c2} 75%)`,g.n<3?g.ac:'#fff');
+ h+=`<div class=a style="left:0;top:1470px;width:1080px;height:450px;overflow:hidden">${streaks(t*.5,'#ffffff',5,.35)}</div>`;
+ h+=`<div class="a w" style="left:${mix(-500,36,a)}px;top:628px;background:#0a0d18e0;font:400 38px A;padding:4px 18px 8px;transform:skewX(-8deg)">GOAL ${g.n}<span style="margin-left:16px;color:${g.n<3?g.ac:'#ffdf1b'}">${g.min}</span></div>`;
+ // scorebug with live score flip
+ const sc=done?g.s1:g.s0,f=cl((t-gt)/.35),y=mix(260,0,a);
+ const cell=(v,i)=>{const on=i==g.sc&&t>=gt&&t<gt+1.6;return `<div style="display:inline-block;width:150px;text-align:center;${i==g.sc&&done?`transform:rotateX(${mix(-90,0,bk(f))}deg) scale(${1+.35*Math.max(0,1-f)});`:''}${on?`color:#ffdf1b;text-shadow:0 0 34px #ffdf1b`:''}">${v}</div>`};
+ h+=`<div class=a style="left:40px;top:${1504+y}px;width:1000px;height:172px;background:#060a18d9;transform:skewX(-6deg);box-shadow:0 12px 34px #0007"></div>`;
+ h+=crest(g.h[1],70,1520+y,140)+crest(g.w[1],870,1520+y,140);
+ h+=`<div class="a A c" style="left:205px;width:180px;top:${1544+y}px;font-size:66px">${g.h[0]}</div><div class="a A c" style="left:695px;width:180px;top:${1544+y}px;font-size:66px">${g.w[0]}</div>`;
+ h+=`<div class="a A c w" style="left:370px;width:340px;top:${1504+y}px;font-size:116px;line-height:166px;perspective:700px">${cell(sc[0],0)}<span class=a style="left:160px;opacity:.5">–</span>${cell(sc[1],1)}</div>`;
+ // name strip
+ const b=eo((k-8)/10);h+=`<div class=a style="left:${mix(-1100,40,b)}px;top:1694px;width:1000px;height:92px;background:#fff;transform:skewX(-6deg)"><div class="a w" style="left:30px;top:11px;font-size:64px;line-height:68px;color:${g.c2};font-style:italic">${g.first} ${g.last}</div><div class="a w" style="right:26px;top:22px;font-size:42px;line-height:50px;color:${g.c1};filter:brightness(.8)">${g.club}</div></div>`;
+ // replay / celebration tag and mini stingers between angles
+ const F=TL.FB[sec];let cur=F[0],prev=0;F.forEach((x,i)=>{if(t>=x[0])cur=x;if(i&&x[4]!=F[i-1][4]){const d=(t-x[0])*30;if(Math.abs(d)<6)h+=`<div class=a style="left:0;top:604px;width:1080px;height:858px;overflow:hidden">${wipe(d/6,g.c1,g.n<3?g.ac:'#fff')}</div>`}});
+ if(cur[4]=='replay')h+=`<div class="a w" style="right:36px;top:630px;font-size:40px;letter-spacing:4px;background:#e4002b;padding:3px 18px 5px;transform:skewX(-8deg)"><span style="opacity:${t%1<.5?1:.25}">●</span> REPLAY</div>`;
+ // goal hit
+ const d=t-gt;if(d>=0&&d<1.25){const i=bk(d/.22),o=1-ei((d-.95)/.3);h+=`<div class="a A c w" style="left:0;width:1080px;top:1120px;font-size:250px;line-height:1.2;letter-spacing:8px;opacity:${o};transform:scale(${mix(1.7,1,i)}) rotate(-4deg);color:#fff;text-shadow:${ex(12,g.n==3?'#1f78b8':g.n==4?'#8c0912':'#0b2a94')}">GOAL!</div>`}
+ // commentary stamp
+ const e=t-st[0];if(e>=0&&e<1.5){const i=bk(e/.25),o=1-ei((e-1.2)/.3),fs=st[1].length>5?96:132;h+=`<div class=a style="left:600px;top:330px;width:440px;opacity:${o};transform:scale(${mix(1.5,1,i)}) rotate(-6deg)"><div class="A c w" style="background:#ffdf1b;color:#0a0d18;font-size:${fs}px;line-height:1.25;padding:0 10px 8px;box-shadow:0 10px 30px #0009">${st[1]}</div><div class="c w" style="background:#0a0d18;font-size:42px;letter-spacing:4px;padding:3px 0 6px">${st[2]}</div></div>`}
+ return h}
+function teaser(k){const t=k/30;let h=`<div class=a style="left:0;top:0;width:1080px;height:190px;background:linear-gradient(#000b,transparent)"></div>`+lower('linear-gradient(120deg,#16245e,#050814 75%)','#ffdf1b');
+ const W=['4 GOALS','1 NIGHT','PREMIER LEAGUE','WHICH ONE WINS?'],T=[0,1,2,3],i=T.filter(x=>t>=x).length-1,e=t-T[i],z=mix(1.9,1,eo(e/.22)),fs=[250,250,168,150][i];
+ h+=`<div class=a style="left:0;top:1470px;width:1080px;height:450px;overflow:hidden">${streaks(t,'#ffdf1b',7,.5)}</div>`;
+ h+=`<div class="a A c w" style="left:0;width:1080px;top:1500px;height:300px;line-height:300px;font-size:${fs}px;color:${i%2?'#ffdf1b':'#fff'};transform:scale(${z}) rotate(${mix(-5,0,eo(e/.2))}deg);opacity:${cl(e/.07)};text-shadow:${ex(8,'#1b2f86')}">${W[i]}</div>`;
+ return h+flash(.5*cl(1-(t%1)/.12)*(k>2?1:.4))}
+function title(k){const t=k/30;let h=`<div class=f style="background:radial-gradient(circle at 50% 46%,#2347c9,#081238 58%,#01030a)"></div>`;
+ for(let i=0;i<8;i++){const a=-46+i*13+Math.sin(t*1.6+i)*5;h+=`<div class=a style="left:${70+i*134-90}px;top:-160px;width:180px;height:1700px;transform-origin:50% 0;transform:rotate(${-a*.55}deg);background:linear-gradient(#ffffffa0,#9db8ff22 60%,transparent);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);opacity:${.55*cl(k/8)}"></div><div class=a style="left:${70+i*134-22}px;top:20px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 0 60px 26px #cfe0ff"></div>`}
+ h+=`<div class=a style="left:-200px;top:1500px;width:1480px;height:900px;border-radius:50% 50% 0 0;background:radial-gradient(circle at 50% 0,#2c8a2f,#06240c 70%)"></div><div class=a style="left:240px;top:1590px;width:600px;height:190px;border:7px solid #ffffff88;border-radius:50%"></div>`;
+ h+=streaks(t,'#ffdf1b',12,.75);
+ const L=(txt,y,fs,at,col,sh)=>{const p=bk((k-at)/8);return `<div class="a A c w" style="left:0;width:1080px;top:${y}px;font-size:${fs}px;line-height:1.12;color:${col};opacity:${cl((k-at)/2)};transform:perspective(1100px) rotateX(${mix(60,8,p)}deg) scale(${mix(3,1,p)*(1+t*.03)});text-shadow:${ex(16,sh)}">${txt}</div>`};
+ h+=L('GOALS',470,420,0,'#fff','#1b2f86')+L('OF THE',925,170,7,'#0a0d18','#00000000').replace('text-shadow','--x').replace('">OF THE</div>',';"><span style="background:#ffdf1b;padding:0 46px 6px;display:inline-block;transform:skewX(-8deg)">OF THE</span></div>')+L('DAY',1100,470,15,'#fff','#1b2f86');
+ return h+sparks(t,'#ffdf1b')+flash(cl(1-k/6)*.95)+flash(k>=15?cl(1-(k-15)/5)*.5:0)}
+function outro(k){const t=k/30;let h=`<div class=f style="background:radial-gradient(circle at 50% 50%,#2347c9,#081238 60%,#01030a)"></div><div class=f style="opacity:.1;background:repeating-linear-gradient(115deg,#fff 0 3px,transparent 3px 46px)"></div>`+streaks(t,'#ffdf1b',9,.6);
+ const p=bk(k/9);h+=`<div class="a A c w" style="left:0;width:1080px;top:130px;opacity:${cl(k/3)};transform:scale(${mix(1.8,1,p)});text-shadow:${ex(8,'#1b2f86')}"><div style="font-size:112px;line-height:1.2">WHICH GOAL WAS</div><div style="font-size:134px;line-height:1.2;color:#ffdf1b">YOUR FAVOURITE?</div></div>`;
+ Object.values(G).forEach((g,i)=>{const q=bk((k-15-i*7.5)/9),x=50+(i%2)*500,y=470+(i>>1)*545;h+=`<div class=a style="left:${x}px;top:${y}px;width:480px;height:515px;overflow:hidden;border:5px solid #fff;background:radial-gradient(circle at 50% 35%,${g.c1},${g.c2});opacity:${cl((k-15-i*7.5)/2)};transform:scale(${mix(.3,1,q)*(1+.025*Math.max(0,Math.sin((t-2)*Math.PI*2-i*1.57))*(t>2))}) rotate(${mix(i%2?18:-18,0,q)}deg)">${crest(g.b,330,18,128)}<img class=a src="img/${ph(g)}" style="left:15px;top:35px;width:420px;filter:drop-shadow(0 0 18px #fff8)"><div class=a style="left:0;top:395px;width:480px;height:115px;background:#060a18e6"></div><div class="a A w" style="left:118px;top:398px;font-size:72px;line-height:104px">${g.last}</div><div class="a A c" style="left:0;top:395px;width:100px;height:115px;background:#ffdf1b;color:#0a0d18;font-size:84px;line-height:106px">${g.n}</div></div>`});
+ const z=eo((k-48)/9);h+=`<div class="a c w" style="left:60px;top:1590px;width:960px;background:#ffdf1b;color:#0a0d18;font:400 72px A;line-height:112px;transform:scaleX(${z}) scale(${1+.02*Math.sin(t*Math.PI*4)})">COMMENT 1, 2, 3 OR 4</div>`;
+ return h+logo(364,1736,1.05,z)+sparks(t,'#ffdf1b')+flash(cl(1-k/6)*.9)}
+let TL;window.draw=async f=>{const s=TL.SEC.filter(s=>s[1]<=f).pop(),n=s[0],k=f-s[1];let h=n=='teaser'?teaser(k):n=='title'?title(k):n=='outro'?outro(k):n[0]=='i'?intro(G['g'+n[1]],k):goal(G[n],k,s[2],0,n);
+ // full-screen stingers into each intro, flash out of each intro
+ TL.SEC.forEach(([m,a])=>{if(m[0]=='i'){const d=f-a;if(Math.abs(d)<8)h+=wipe(d/8,G['g'+m[1]].c1,G['g'+m[1]].n<3?G['g'+m[1]].ac:'#fff')}if(m[0]=='g')h+=flash(f>=a?cl(1-(f-a)/6)*.9:cl(1-(a-f)/4)*.8)});
+ r.innerHTML=h;await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));}
+</script>
