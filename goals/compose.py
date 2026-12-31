@@ -6,9 +6,9 @@ cv2.setNumThreads(1)
 w,n=int(sys.argv[1]),int(sys.argv[2]); lst=[int(x) for x in sys.argv[3].split(',')] if len(sys.argv)>3 else None
 X0,X1,Y0,Y1=0,1060,953,1528; PH,PW=870,1080
 cap=cv2.VideoCapture(S+'dl/src.mp4')
-SEG=sorted({(9.6,13.35),(17.9,24.10),(24.15,25.35),(33.4,36.55),(39.2,45.04),(45.08,46.18),(47.55,50.45),(54.25,57.3)})
+SEG=CLEAN
 def grab(a,b):
-    a,b=round(a*30),round(b*30); cap.set(cv2.CAP_PROP_POS_FRAMES,a); o=[]
+    a,b=round(a*30),int(b*30+.01); cap.set(cv2.CAP_PROP_POS_FRAMES,a); o=[]
     for i in range(a,b+1):
         ok,f=cap.read()
         if not ok: break
